@@ -1,10 +1,6 @@
 pipeline {
     agent any
 
-    options {
-        timestamps()
-    }
-
     triggers {
         // Har 1 minute mein GitHub check karega, naya commit ho to build chalayega
         pollSCM('* * * * *')
