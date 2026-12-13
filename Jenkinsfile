@@ -35,7 +35,7 @@ pipeline {
         stage('Test') {
             steps {
                 sh '''docker compose exec -T api python -c "import urllib.request;print(urllib.request.urlopen('http://localhost:5000/api/health').read().decode())"'''
-                sh 'docker compose exec -T web wget -qO- http://localhost/api/health'
+                sh 'docker compose exec -T web wget -qO- http://127.0.0.1/api/health'
             }
         }
     }
@@ -49,3 +49,4 @@ pipeline {
         }
     }
 }
+
