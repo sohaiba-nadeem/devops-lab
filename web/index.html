@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>DevOps Lab - Notes</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:560px;margin:40px auto;padding:0 16px}
+input{padding:8px;width:70%}button{padding:8px 14px}
+li{margin:6px 0}.ok{color:green}
+</style></head>
+<body>
+<h2>DevOps Lab - Jenkins + Docker Compose</h2>
+<p>API status: <b id="st">checking...</b></p>
+<input id="t" placeholder="Write a note"> <button onclick="add()">Add</button>
+<ul id="l"></ul>
+<script>
+async function health(){const r=await fetch('/api/health');const d=await r.json();
+ document.getElementById('st').innerHTML='<span class="ok">'+d.status+' (visits: '+d.visits+')</span>';}
+async function load(){const r=await fetch('/api/notes');const d=await r.json();
+ document.getElementById('l').innerHTML=d.map(n=>'<li>'+n.text+'</li>').join('');}
+async function add(){const t=document.getElementById('t').value;if(!t)return;
+ await fetch('/api/notes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});
+ document.getElementById('t').value='';load();}
+health();load();
+</script></body></html>
